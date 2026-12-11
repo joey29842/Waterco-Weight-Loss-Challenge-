@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Joey vs Tanika</title>
+<meta name="description" content="Joey and Tanika's Friday weigh-in challenge.">
+<meta name="theme-color" content="#121318">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Joey vs Tanika">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1117);--ink:light-dark(#121318,#eef0f5);--mute:light-dark(#5d616b,#9aa0ad);--line:light-dark(#e3e5ea,#262a35);--panel:light-dark(#f5f6f8,#171a22);--j:light-dark(#1846d6,#6b90ff);--t:light-dark(#d42a63,#ff6b98);--jbg:#1846d6;--tbg:#c8245a;--ok:light-dark(#127a3e,#4fd08a);--bad:light-dark(#b3261e,#ff8a80);--cash:#00c244}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:22px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1100px;margin:0 auto}
+h1,h2,.cond{font-family:"Barlow Condensed",Impact,sans-serif;letter-spacing:-.01em;line-height:1.05;margin:0}
+h2{font-size:26px;font-weight:800;margin-bottom:10px}
+p{margin:0}
+.mute{color:var(--mute)}
+.board{display:grid;grid-template-columns:1fr auto 1fr;color:#fff}
+.side{padding:calc(env(safe-area-inset-top,0px) + 22px) max(5vw,16px) 20px;display:flex;flex-direction:column;gap:2px}
+.side.j{background:var(--jbg)}.side.t{background:var(--tbg);text-align:right;align-items:flex-end}
+.side .name{font:800 clamp(26px,5vw,40px)/1 "Barlow Condensed",sans-serif}
+.side .big{font:800 clamp(80px,15vw,140px)/.9 "Barlow Condensed",sans-serif}
+.side .lbl{font-size:14px;opacity:.92}
+.side .tot{font-size:14px;font-weight:600;margin-top:4px}
+.vs{background:#121318;color:#fff;display:grid;place-items:center;padding:0 clamp(8px,2vw,20px);font:800 20px "Barlow Condensed",sans-serif}
+.money{background:#121318;color:#fff;text-align:center;padding:10px 16px;font-weight:600;font-size:16px}
+.money span{opacity:.75;font-weight:500}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:15px}
+.linkbtn{background:none;border:0;color:var(--mute);text-decoration:underline;font:inherit;cursor:pointer;padding:6px 0}
+.grid{display:grid;gap:18px}
+@media(min-width:860px){.grid{grid-template-columns:1fr 1fr}.span2{grid-column:1/-1}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 4px}
+.seg button{font:600 16px Inter,sans-serif;padding:12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;min-height:48px}
+.seg button[aria-pressed=true][data-p=Joey]{border-color:var(--j);background:var(--j);color:#fff}
+.seg button[aria-pressed=true][data-p=Tanika]{border-color:var(--t);background:var(--t);color:#fff}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
+input{font:16px Inter,sans-serif;width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:600 16px Inter,sans-serif;padding:12px 16px;border:0;border-radius:10px;background:var(--ink);color:var(--bg);cursor:pointer;min-height:48px;text-decoration:none;width:100%;margin-top:14px}
+.btn.alt{background:none;color:var(--ink);border:1px solid var(--line)}
+.btn.cash{background:var(--cash);color:#fff}
+.btn:disabled{opacity:.5;cursor:default}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btns .btn{margin-top:10px}
+.msg{font-size:14px;min-height:20px;margin-top:8px}
+.msg.err{color:var(--bad)}.msg.ok{color:var(--ok)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.who{border-radius:10px;padding:12px;background:var(--bg);border:1px solid var(--line)}
+.who .n{font-weight:700}.who.j .n{color:var(--j)}.who.t .n{color:var(--t)}
+.who .v{font:800 28px/1.1 "Barlow Condensed",sans-serif;margin-top:2px}
+.who .s{font-size:13px;color:var(--mute)}
+.verdict{margin-top:12px;font-weight:600}
+.fig{position:relative;height:280px;margin-top:6px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-top:6px}
+.legend i{display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.weeks{list-style:none;margin:0;padding:0}
+.wk{display:grid;grid-template-columns:auto 1fr 1fr;gap:4px 14px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line)}
+.wk:last-child{border-bottom:0}
+.wk .d{font:800 20px/1 "Barlow Condensed",sans-serif;white-space:nowrap;min-width:62px}
+.wk .d small{display:block;font:500 12px Inter,sans-serif;color:var(--mute);margin-top:3px}
+.cell b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.cell .p{display:block;font-size:13px;color:var(--mute);white-space:nowrap}
+.cell.win{border-left:3px solid;padding-left:8px}
+.cell.j.win{border-color:var(--j)}.cell.t.win{border-color:var(--t)}
+.wk .r{grid-column:2/4;font-size:14px;font-weight:600}
+.wk .r.none{color:var(--mute);font-weight:500}
+.lock{display:flex;align-items:center;gap:10px}
+.lock svg{flex:none}
+.rules{margin:0;padding-left:20px}
+.rules li{margin:4px 0}
+.empty{padding:20px;border:2px dashed var(--line);border-radius:12px;color:var(--mute);text-align:center}
+.foot{font-size:13px;color:var(--mute);text-align:center;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 24px)}
+@media(max-width:600px){.fig{height:220px}.side{padding-left:14px;padding-right:14px}}
+</style>
+</head>
+<body>
+
+<div class="board">
+  <div class="side j"><span class="name">Joey</span><span class="big" id="jw">0</span><span class="lbl">weeks won</span><span class="tot" id="jt">&nbsp;</span></div>
+  <div class="vs">VS</div>
+  <div class="side t"><span class="name">Tanika</span><span class="big" id="tw">0</span><span class="lbl">weeks won</span><span class="tot" id="tt">&nbsp;</span></div>
+</div>
+<div class="money" id="money">Loading…</div>
+
+<main class="band"><div class="wrap">
+  <div class="bar" style="margin-bottom:16px"><span id="who-bar" class="mute">Not signed in</span><button class="linkbtn" id="signout" hidden>Sign out</button></div>
+
+  <div class="grid">
+    <section class="card span2" id="signin" hidden>
+      <h2>Who are you?</h2>
+      <div class="seg" id="si-seg"><button type="button" data-p="Joey" aria-pressed="false">Joey</button><button type="button" data-p="Tanika" aria-pressed="false">Tanika</button></div>
+      <form id="si-form" hidden>
+        <p id="si-note" class="mute" style="margin-top:8px"></p>
+        <label for="si-pin">Passcode</label>
+        <input id="si-pin" type="password" autocomplete="current-password" minlength="6" required>
+        <div id="si-new" hidden>
+          <label for="si-cash">Your $Cashtag (for getting paid)</label>
+          <input id="si-cash" type="text" placeholder="$YourCashtag" autocapitalize="off" autocorrect="off">
+        </div>
+        <button class="btn" type="submit" id="si-go">Sign in</button>
+        <p class="msg" id="si-msg"></p>
+      </form>
+    </section>
+
+    <section class="card" id="week">
+      <h2 id="wk-title">This week</h2>
+      <p class="mute" id="wk-sub"></p>
+      <div class="pair" id="wk-pair"></div>
+      <p class="verdict" id="wk-verdict"></p>
+      <form id="wi-form" hidden>
+        <label for="wi-lbs" id="wi-label">Your weight (lbs)</label>
+        <input id="wi-lbs" type="number" step="0.1" min="50" max="700" inputmode="decimal" placeholder="e.g. 212.4" required>
+        <button class="btn" type="submit">Save my weigh-in</button>
+        <p class="msg" id="wi-msg"></p>
+      </form>
+    </section>
+
+    <section class="card" id="betcard">
+      <h2>The bet</h2>
+      <div id="bet-body"></div>
+      <p class="msg" id="bet-msg"></p>
+    </section>
+
+    <section class="card span2">
+      <h2>Total % lost</h2>
+      <div class="fig" id="fig"><svg id="chart" role="img" aria-label="Total percent of body weight lost over time"></svg></div>
+      <div class="legend"><span><i style="background:var(--j)"></i>Joey</span><span><i style="background:var(--t)"></i>Tanika</span></div>
+    </section>
+
+    <section class="card">
+      <h2>Settle up</h2>
+      <div id="pay-body"></div>
+      <p class="msg" id="pay-msg"></p>
+    </section>
+
+    <section class="card">
+      <h2>Friday reminder</h2>
+      <p class="mute">Adds a repeating Friday 7:00 AM reminder to your phone's calendar.</p>
+      <div class="btns">
+        <a class="btn alt" href="reminder.ics">iPhone calendar</a>
+        <a class="btn alt" id="gcal" target="_blank" rel="noopener">Google Calendar</a>
+      </div>
+      <div id="cash-set" hidden>
+        <label for="cs-tag">Your $Cashtag</label>
+        <input id="cs-tag" type="text" placeholder="$YourCashtag" autocapitalize="off" autocorrect="off">
+        <button class="btn alt" id="cs-save" type="button">Update $Cashtag</button>
+        <p class="msg" id="cs-msg"></p>
+      </div>
+    </section>
+
+    <section class="card span2">
+      <h2>Week by week</h2>
+      <ul class="weeks" id="weeks"></ul>
+    </section>
+
+    <section class="card span2">
+      <h2>Rules</h2>
+      <ol class="rules">
+        <li>Weigh in every Friday. If you miss Friday, weigh in together the next day you're both at the office. Make-up weigh-ins close Thursday night.</li>
+        <li>If you both lost, the bigger percentage of body weight lost wins the week.</li>
+        <li>If only one of you lost, that person wins the week.</li>
+        <li>If neither of you lost, nobody wins and the money rolls over to next Friday. A tie or a missed week rolls over too.</li>
+        <li>The bet locks once you both agree to it. After that nobody can change it.</li>
+        <li>You can only enter your own weight. Each weigh-in is time-stamped and can only be fixed in the first 15 minutes.</li>
+      </ol>
+    </section>
+  </div>
+  <p class="foot" style="margin-top:24px" id="sync">Connecting…</p>
+</div></main>
+
+<script src="supabase.js"></script>
+<script>
+{
+const SB_URL="https://uczoopjdrfpmtlufuhrc.supabase.co";
+const SB_KEY="sb_publishable_0mK7xV_k3ERwugMQKUoFwA_mJ6koVaR";
+const sb=supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false}});
+const P=["Joey","Tanika"],K={Joey:"j",Tanika:"t"},other=p=>p==="Joey"?"Tanika":"Joey";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money=n=>"$"+(Math.round(n*100)/100).toFixed(Number.isInteger(Math.round(n*100)/100)?0:2);
+const f2=n=>(Math.round(n*100)/100).toFixed(2);
+const parse=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const addDays=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return iso(d)};
+const today=()=>new Date().toLocaleDateString("en-CA",{timeZone:"America/New_York"});
+const thisFriday=()=>{const t=today();const dow=parse(t).getDay();return addDays(t,-((dow-5+7)%7))};
+const nice=s=>parse(s).toLocaleDateString(undefined,{month:"short",day:"numeric"});
+const stamp=t=>new Date(t).toLocaleString(undefined,{weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"});
+
+let S={players:{},weighins:[],bet:null,payments:[]},me=null,pick=null;
+try{me=JSON.parse(localStorage.getItem("wlc-me")||"null")}catch{}
+
+function compute(){
+  const by={};S.weighins.forEach(w=>{(by[w.week_friday]=by[w.week_friday]||{})[w.player]=w});
+  const weeks=Object.keys(by).sort(),cur=thisFriday();
+  if(!weeks.includes(cur))weeks.push(cur);
+  const last={},first={},cum={Joey:[],Tanika:[]},wins={Joey:0,Tanika:0},won={Joey:0,Tanika:0};
+  const b=S.bet,live=b&&b.locked&&b.amount>0;let carry=0;const out=[];
+  weeks.forEach(d=>{
+    const e=by[d]||{},prev={Joey:last.Joey,Tanika:last.Tanika},pct={};
+    P.forEach(p=>{if(e[p]&&prev[p])pct[p]=(prev[p]-e[p].lbs)/prev[p]*100});
+    const counts=live&&d>=b.starts_on,stake=counts?+b.amount+carry:0;
+    let type,winner=null,text;
+    if(!prev.Joey||!prev.Tanika){type="start";text=(e.Joey&&e.Tanika)?"Starting weights":"Waiting for starting weights"}
+    else if(e.Joey&&e.Tanika){
+      const jl=pct.Joey>0,tl=pct.Tanika>0;
+      if(jl&&tl){if(Math.abs(pct.Joey-pct.Tanika)<1e-9){type="roll";text="Tie, bet rolls over"}else{type="win";winner=pct.Joey>pct.Tanika?"Joey":"Tanika";text="Both lost, "+winner+" lost the bigger %. "+winner+" wins"}}
+      else if(jl||tl){type="win";winner=jl?"Joey":"Tanika";text=other(winner)+" didn't lose. "+winner+" wins"}
+      else{type="roll";text="Neither lost. Bet rolls over"}
+    }else if(today()<=addDays(d,6)){type="pending";text="Waiting on "+P.filter(p=>!e[p]).join(" and ")}
+    else{type="roll";text=P.filter(p=>!e[p]).join(" and ")+" missed. Bet rolls over"}
+    if(type==="win"){wins[winner]++;if(counts){won[winner]+=stake;text+=" "+money(stake);carry=0}}
+    else if(type==="roll"&&counts){carry+=+b.amount;text+=" ("+money(carry)+" riding)"}
+    P.forEach(p=>{if(e[p]){if(first[p]==null)first[p]=+e[p].lbs;last[p]=+e[p].lbs;cum[p].push({d,v:(first[p]-e[p].lbs)/first[p]*100})}});
+    out.push({d,e,pct,type,winner,text,stake,counts});
+  });
+  const paid={Joey:0,Tanika:0};S.payments.forEach(x=>{paid[x.payee]+=+x.amount});
+  const net=(won.Joey-paid.Joey)-(won.Tanika-paid.Tanika);
+  return{weeks:out,wins,cum,first,net,carry,live};
+}
+
+function render(){
+  const r=compute();window.__r=r;
+  $("jw").textContent=r.wins.Joey;$("tw").textContent=r.wins.Tanika;
+  P.forEach(p=>{const c=r.cum[p];$(K[p]+"t").textContent=c.length>1?f2(c[c.length-1].v)+"% lost total":(c.length?"Started at "+r.first[p]+" lbs":"No weigh-ins yet")});
+  const m=$("money");
+  if(!r.live)m.innerHTML="No bet locked in yet";
+  else if(Math.abs(r.net)<0.005)m.innerHTML="All square <span>· "+esc(money(S.bet.amount))+"/week"+(r.carry?" · "+esc(money(r.carry))+" rolled over":"")+"</span>";
+  else{const cr=r.net>0?"Joey":"Tanika";m.innerHTML=esc(other(cr))+" owes "+esc(cr)+" "+esc(money(Math.abs(r.net)))+(r.carry?" <span>· "+esc(money(r.carry))+" rolled over</span>":"")}
+  // session bar
+  $("who-bar").textContent=me?"Signed in as "+me.player:"Not signed in. Pick who you are to enter weights.";
+  $("signout").hidden=!me;$("signin").hidden=!!me;$("cash-set").hidden=!me;
+  // this week
+  const w=r.weeks[r.weeks.length-1],d=w.d;
+  $("wk-title").textContent="Week of Friday, "+nice(d);
+  $("wk-sub").textContent="Weigh-ins open Friday through Thursday "+nice(addDays(d,6))+".";
+  $("wk-pair").innerHTML=P.map(p=>{const x=w.e[p];return '<div class="who '+K[p]+'"><div class="n">'+p+'</div>'+(x?'<div class="v">'+esc(x.lbs)+' lbs</div><div class="s">'+(w.pct[p]!=null?(w.pct[p]>0?"Down ":"Up ")+f2(Math.abs(w.pct[p]))+"% · ":"")+esc(stamp(x.updated_at||x.entered_at))+'</div>':'<div class="v mute">—</div><div class="s">Not weighed in</div>')+'</div>'}).join("");
+  $("wk-verdict").textContent=w.text+(w.type==="pending"&&w.counts?" · "+money(w.stake)+" on the line":"");
+  $("wk-verdict").style.color=w.winner?"var(--"+K[w.winner]+")":"";
+  const mine=me&&w.e[me.player],canFix=mine&&Date.now()-new Date(mine.entered_at)<15*60e3;
+  $("wi-form").hidden=!me||(mine&&!canFix);
+  $("wi-label").textContent=mine?"Fix your weight (you have until "+new Date(new Date(mine.entered_at).getTime()+15*60e3).toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"})+")":"Your weight (lbs)";
+  // bet
+  const b=S.bet||{};let h="";
+  if(b.locked){h='<div class="lock"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2" fill="currentColor"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.2"/></svg><div><div class="cond" style="font-size:40px;font-weight:800">'+esc(money(b.amount))+' a week</div><div class="mute">Locked '+esc(stamp(b.locked_at))+'. Counts from '+esc(nice(b.starts_on))+'. Can\'t be changed.</div></div></div>'}
+  else{
+    if(b.amount){const agreed=P.filter(p=>b[p.toLowerCase()+"_agreed"]);h+='<p><b>'+esc(b.proposed_by)+'</b> proposed <b>'+esc(money(b.amount))+' a week</b>. Agreed so far: '+esc(agreed.join(", ")||"nobody")+'.</p>';
+      if(me&&!b[me.player.toLowerCase()+"_agreed"])h+='<button class="btn" id="bet-agree" type="button">I agree to '+esc(money(b.amount))+' a week. Lock it.</button>';
+      else if(me)h+='<p class="mute" style="margin-top:8px">Waiting for '+esc(other(me.player))+' to agree. Once you both agree it locks for good.</p>'}
+    else h+='<p class="mute">No bet yet. Either of you can propose an amount per week. It locks when you both agree.</p>';
+    if(me)h+='<label for="bet-amt">'+(b.amount?"Propose a different amount":"Propose an amount")+' ($ per week)</label><input id="bet-amt" type="number" min="1" step="1" inputmode="decimal" placeholder="20"><button class="btn alt" id="bet-prop" type="button">Propose</button>'}
+  $("bet-body").innerHTML=h;
+  // pay
+  let ph="";
+  if(!r.live)ph='<p class="mute">Once the bet is locked, this shows who owes whom.</p>';
+  else if(Math.abs(r.net)<0.005)ph='<p>Nobody owes anything right now.</p>';
+  else{const cr=r.net>0?"Joey":"Tanika",db=other(cr),amt=Math.abs(r.net),tag=(S.players[cr]||{}).cashtag;
+    ph='<p class="cond" style="font-size:34px;font-weight:800;color:var(--'+K[cr]+')">'+esc(db)+' owes '+esc(cr)+' '+esc(money(amt))+'</p>';
+    if(me&&me.player===db){ph+=tag?'<a class="btn cash" href="https://cash.app/$'+encodeURIComponent(tag)+'/'+(Number.isInteger(Math.round(amt*100)/100)?Math.round(amt):f2(amt))+'" target="_blank" rel="noopener">Pay '+esc(money(amt))+' with Cash App</a>':'<p class="mute" style="margin-top:8px">'+esc(cr)+' hasn\'t added a $Cashtag yet.</p>'}
+    if(me&&me.player===cr)ph+='<p class="mute" style="margin-top:8px">Only you can mark it paid, once the money hits your Cash App.</p><label for="pay-amt">Amount you received</label><input id="pay-amt" type="number" min="0.01" step="0.01" inputmode="decimal" value="'+f2(amt)+'"><button class="btn alt" id="pay-ok" type="button">I got paid</button>';
+    if(!me)ph+='<p class="mute" style="margin-top:8px">Sign in to pay or mark paid.</p>'}
+  $("pay-body").innerHTML=ph;
+  if(me&&document.activeElement!==$("cs-tag"))$("cs-tag").value=(S.players[me.player]||{}).cashtag?"$"+S.players[me.player].cashtag:"";
+  // weeks list
+  const list=r.weeks.filter(x=>x.e.Joey||x.e.Tanika).reverse();
+  $("weeks").innerHTML=list.length?list.map(x=>{
+    const cell=p=>{const v=x.e[p];if(!v)return '<span class="cell '+K[p]+'"><b>—</b><span class="p">'+p+'</span></span>';
+      const pc=x.pct[p];return '<span class="cell '+K[p]+(x.winner===p?" win":"")+'"><b>'+esc(v.lbs)+' lbs</b><span class="p">'+p+(pc!=null?" "+(pc>0?"−":"+")+f2(Math.abs(pc))+"%":"")+'</span></span>'};
+    return '<li class="wk"><span class="d">'+esc(nice(x.d))+'<small>'+(x.type==="start"?"Start":"Friday")+'</small></span>'+cell("Joey")+cell("Tanika")+'<span class="r'+(x.winner?'':' none')+'" style="'+(x.winner?'color:var(--'+K[x.winner]+')':'')+'">'+esc(x.text)+'</span></li>'}).join("")
+    :'<li class="empty">No weigh-ins yet. Both of you enter your starting weight this Friday.</li>';
+  draw(r);
+}
+
+const svg=$("chart"),fig=$("fig");let lastR=null;
+function draw(r){
+  if(r)lastR=r;r=lastR;if(!r)return;
+  const W=fig.clientWidth,H=fig.clientHeight,m={l:44,r:18,t:16,b:30};
+  const dates=r.weeks.filter(x=>x.e.Joey||x.e.Tanika).map(x=>x.d);
+  if(dates.length<2){svg.innerHTML='<text x="'+W/2+'" y="'+H/2+'" text-anchor="middle" fill="var(--mute)" font-size="15">The race line starts after the second Friday</text>';return}
+  const all=[0,...r.cum.Joey.map(c=>c.v),...r.cum.Tanika.map(c=>c.v)];
+  const hi=Math.ceil(Math.max(1,...all)),lo=Math.floor(Math.min(0,...all));
+  const x=d=>m.l+(W-m.l-m.r)*dates.indexOf(d)/(dates.length-1),y=v=>m.t+(H-m.t-m.b)*(hi-v)/(hi-lo||1);
+  const step=Math.max(1,Math.ceil((hi-lo)/5));let g="";
+  for(let v=lo;v<=hi;v+=step)g+='<line x1="'+m.l+'" x2="'+(W-m.r)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="var(--line)"/><text x="'+(m.l-8)+'" y="'+(y(v)+4)+'" text-anchor="end" font-size="13" fill="var(--mute)">'+v+'%</text>';
+  const every=Math.ceil(dates.length/(W<520?4:8));
+  dates.forEach((d,i)=>{if(i%every===0||i===dates.length-1)g+='<text x="'+x(d)+'" y="'+(H-8)+'" text-anchor="middle" font-size="13" fill="var(--mute)">'+esc(nice(d))+'</text>'});
+  P.forEach(p=>{const c=r.cum[p].filter(o=>dates.includes(o.d));if(!c.length)return;const col="var(--"+K[p]+")";
+    g+='<polyline fill="none" stroke="'+col+'" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" points="'+c.map(o=>x(o.d)+","+y(o.v)).join(" ")+'"/>';
+    c.forEach(o=>g+='<circle cx="'+x(o.d)+'" cy="'+y(o.v)+'" r="4.5" fill="'+col+'"/>');
+    const e=c[c.length-1];g+='<text x="'+Math.min(x(e.d),W-m.r)+'" y="'+(y(e.v)-10)+'" text-anchor="end" font-size="14" font-weight="600" fill="'+col+'" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px">'+p+' '+f2(e.v)+'%</text>'});
+  svg.innerHTML=g;
+}
+const ro=new ResizeObserver(()=>draw());ro.observe(fig);
+
+async function load(){
+  const [pl,wi,bt,pa]=await Promise.all([
+    sb.from("players").select("name,cashtag,claimed_at"),
+    sb.from("weighins").select("*").order("week_friday"),
+    sb.from("bet").select("*").eq("id",1).single(),
+    sb.from("payments").select("*")]);
+  const err=pl.error||wi.error||bt.error||pa.error;
+  if(err){$("sync").textContent="Can't reach the scoreboard right now. Check your connection.";return}
+  S.players={};pl.data.forEach(p=>S.players[p.name]=p);
+  S.weighins=wi.data;S.bet=bt.data;S.payments=pa.data;
+  $("sync").textContent="Up to date · "+new Date().toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"});
+  render();
+}
+async function rpc(fn,args){
+  const {data,error}=await sb.rpc(fn,args);
+  if(error)return error.message||"Something went wrong";
+  return data==="ok"?null:(data||null);
+}
+const say=(id,t,ok)=>{const e=$(id);e.textContent=t||"";e.className="msg "+(ok?"ok":"err")};
+
+// sign in
+document.querySelectorAll("#si-seg button").forEach(bn=>bn.onclick=()=>{
+  pick=bn.dataset.p;document.querySelectorAll("#si-seg button").forEach(x=>x.setAttribute("aria-pressed",x===bn));
+  const claimed=!!(S.players[pick]||{}).claimed_at;
+  $("si-form").hidden=false;$("si-new").hidden=claimed;
+  $("si-note").textContent=claimed?"Enter your passcode.":"First time: make a passcode of at least 6 characters. Don't share it.";
+  $("si-pin").autocomplete=claimed?"current-password":"new-password";
+  $("si-go").textContent=claimed?"Sign in":"Create my passcode";say("si-msg","");$("si-pin").focus()});
+$("si-form").addEventListener("submit",async e=>{e.preventDefault();if(!pick)return;
+  const pin=$("si-pin").value,claimed=!!(S.players[pick]||{}).claimed_at;
+  let er;
+  if(claimed)er=await rpc("check_login",{p_player:pick,p_pin:pin});
+  else{er=await rpc("claim_player",{p_player:pick,p_pin:pin,p_cashtag:$("si-cash").value.replace(/^\$/,"")});}
+  if(er){say("si-msg",er);return}
+  me={player:pick,pin};try{localStorage.setItem("wlc-me",JSON.stringify(me))}catch{}
+  $("si-pin").value="";await load();render()});
+$("signout").onclick=()=>{me=null;try{localStorage.removeItem("wlc-me")}catch{};render()};
+
+// weigh-in
+$("wi-form").addEventListener("submit",async e=>{e.preventDefault();
+  const lbs=parseFloat($("wi-lbs").value);
+  const er=await rpc("save_weighin",{p_player:me.player,p_pin:me.pin,p_week:thisFriday(),p_lbs:lbs});
+  if(er){say("wi-msg",er);if(/passcode/i.test(er)){me=null;try{localStorage.removeItem("wlc-me")}catch{}}render();return}
+  $("wi-lbs").value="";say("wi-msg","Saved "+lbs+" lbs.",true);load()});
+
+// bet + pay (delegated)
+document.addEventListener("click",async e=>{
+  const t=e.target.closest("button");if(!t||!me)return;
+  if(t.id==="bet-prop"){const a=parseFloat($("bet-amt").value);const er=await rpc("propose_bet",{p_player:me.player,p_pin:me.pin,p_amount:a});say("bet-msg",er||"Proposed. Waiting for "+other(me.player)+" to agree.",!er);load()}
+  if(t.id==="bet-agree"){t.disabled=true;const er=await rpc("agree_bet",{p_player:me.player,p_pin:me.pin,p_amount:S.bet.amount});say("bet-msg",er||"Agreed.",!er);load()}
+  if(t.id==="pay-ok"){const a=parseFloat($("pay-amt").value);const er=await rpc("confirm_payment",{p_player:me.player,p_pin:me.pin,p_amount:a});say("pay-msg",er||"Marked "+money(a)+" as paid.",!er);load()}
+  if(t.id==="cs-save"){const er=await rpc("set_cashtag",{p_player:me.player,p_pin:me.pin,p_cashtag:$("cs-tag").value.replace(/^\$/,"")});say("cs-msg",er||"$Cashtag saved.",!er);load()}
+});
+
+// calendar link
+$("gcal").href="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent("Weigh-in: Joey vs Tanika")+"&details="+encodeURIComponent("Step on the scale and enter it: "+location.href)+"&dates=20261218T070000/20261218T071500&ctz=America/New_York&recur="+encodeURIComponent("RRULE:FREQ=WEEKLY;BYDAY=FR");
+
+render();load();
+sb.channel("all").on("postgres_changes",{event:"*",schema:"public"},()=>load()).subscribe();
+setInterval(load,60000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()});
+}
+</script>
+</body>
+</html>
